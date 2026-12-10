@@ -105,7 +105,8 @@ The reverse-engineer principle: every barrier is `assumed` until evidence proves
 - **Phase 0**: Intake + AoT decomposition (sonnet)
 - **Phase 1**: Parallel lens analysis (sonnet agents)
 - **Phase 2**: Interference detection + crux identification (opus)
-- **Phase 3**: Convergence + scoring + persistence
+- **Phase 3**: Convergence + scoring
+- **Phase 4**: Persist
 
 ### Solution Pipeline
 - **S0**: Intake + mode detection

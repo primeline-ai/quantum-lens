@@ -56,7 +56,7 @@ QL = observation (wave function, all possibilities). SE = collapse (measurement,
 
 ### Perception (Quantum Lens)
 ```
-INPUT -> Phase 0 (intake + AoT decomposition) -> Phase 1 (parallel lenses) -> Phase 2 (interference detection) -> Phase 3 (convergence + persistence)
+INPUT -> Phase 0 (intake + AoT decomposition) -> Phase 1 (parallel lenses) -> Phase 2 (interference detection) -> Phase 3 (convergence + scoring) -> Phase 4 (persistence)
 ```
 
 ### Solution (Solution Engine)
@@ -66,7 +66,7 @@ INPUT -> S0 (intake + mode detect) -> S1 (system scan) -> [S1.5: deep dive if re
 
 ### Combined (quantum-full)
 ```
-INPUT -> QL (Phases 0-3) -> Smart Filter -> SE (S0-S4) -> Combined Report
+INPUT -> QL (Phases 0-4) -> Smart Filter -> SE (S0-S4) -> Combined Report
 ```
 
 ## Commands

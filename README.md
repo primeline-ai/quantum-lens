@@ -1,15 +1,15 @@
 # Quantum Lens
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-3.0.0-green.svg)](https://github.com/primeline-ai/quantum-lens/releases/tag/v3.0.0)
-[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-orange.svg)](main)
+[![Version](https://img.shields.io/badge/version-3.0.0-green.svg)](.claude/scenarios/quantum-lens/scenario.json)
+[![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-orange.svg)](https://code.claude.com/docs)
 
 
 ![quantum-lens](assets/hero.png)
 
 https://github.com/user-attachments/assets/bd93fb00-85d7-4c2a-9c56-12ca387c8122
 
-**Analysis that sees what you don't.** 7 cognitive lenses run in parallel, each with a structurally distinct way of perceiving your input. Where they agree - high confidence. Where they clash - breakthrough candidates. Where conventional tools give you one perspective, Quantum Lens gives you seven that can't converge even if they tried.
+**Analysis that sees what you don't.** Quantum Lens has 7 cognitive lenses. Up to 6 worker lenses run in parallel. The Interference Reader then checks where they agree and clash. Where they agree - high confidence. Where they clash - breakthrough candidates. Where conventional tools give you one perspective, Quantum Lens gives you up to seven that can't converge even if they tried.
 
 > "Ran /quantum-lens on our pricing strategy doc. The Void Reader found we never
 > mentioned churn. The Failure Romantic found our 'competitive advantage' is actually
@@ -19,7 +19,10 @@ https://github.com/user-attachments/assets/bd93fb00-85d7-4c2a-9c56-12ca387c8122
 
 ```bash
 git clone https://github.com/primeline-ai/quantum-lens
+mkdir -p your-project/.claude/scenarios your-project/.claude/commands
 cp -R quantum-lens/.claude/scenarios/quantum-lens your-project/.claude/scenarios/quantum-lens
+cp your-project/.claude/scenarios/quantum-lens/commands/*.md your-project/.claude/commands/
+cp -R quantum-lens/system-context your-project/ # Optional for the Solution Engine.
 ```
 
 Then in your project:
@@ -51,7 +54,7 @@ claude
 /quantum-lens https://arxiv.org/abs/2502.12018 --depth deep
 ```
 
-7 lenses decompose the input into atoms, each lens perceives it through a structurally different cognitive mode, interference patterns are detected, cruxes identified, and a Killer Question formulated.
+The intake agent decomposes the input into atoms. The selected lenses read those atoms in distinct cognitive modes. The analysis detects interference patterns, identifies cruxes, and formulates a Killer Question.
 
 ### 2. Solve something
 
@@ -69,7 +72,7 @@ Three modes: evaluate a repo (repo), break through a limitation (problem), chall
 /quantum-full "AI agents will replace 80% of knowledge workers" --depth deep --solve-mode contra
 ```
 
-Perception (all 7 lenses) -> Smart Filter -> Solution Engine -> Combined Report. One input, two engines, one actionable output.
+Perception (lenses per depth mode) -> Smart Filter -> Solution Engine -> Combined Report. One input, two engines, one actionable output.
 
 ## The 7 Cognitive Lenses
 
@@ -162,9 +165,9 @@ Phase 0: Intake (AoT atoms + naive reading)
 
 **S2 - Engineer:** Reverse-engineers from the goal, then produces the adaptation. Hybrid delegation: parts that benefit from web search or external tools are routed out where the tier allows.
 
-**S3 - Synthesis:** DSV gate with confidence bands (not point estimates). Includes an immutability cross-check on every stated barrier and a mandatory Devil's Advocate pass when confidence exceeds 70%.
+**S3 - Synthesis:** DSV gate with confidence bands (not point estimates). The immutability cross-check covers each barrier the reverse engineer reclassified from immutable to assumed. A Devil's Advocate pass is mandatory when a solution's Success band exceeds 70%.
 
-**S4 - Persist:** Each identified barrier is tracked through a 6-stage lifecycle (from assumed through mutable/temporal to immutable or broken).
+**S4 - Persist:** Each barrier follows a 6-stage lifecycle (identified, classified, reclassified, solution-proposed, implemented, verified).
 
 ```
 S0: Intake (mode: repo / problem / contra)
@@ -250,10 +253,10 @@ MIT - see [LICENSE](LICENSE).
 
 | Tool | What It Does | Deep Dive |
 |------|-------------|-----------|
-| [**Evolving Lite**](https://github.com/primeline-ai/evolving-lite) | Self-improving Claude Code plugin - memory, delegation, self-correction | [Blog](https://primeline.cc/blog/knowledge-architecture) |
+| [**evolving-lite**](https://github.com/primeline-ai/evolving-lite) | Self-improving Claude Code plugin - memory, delegation, self-correction | [Blog](https://primeline.cc/blog/knowledge-architecture) |
 | [**Kairn**](https://github.com/primeline-ai/kairn) | Persistent knowledge graph with context routing for AI | [Blog](https://primeline.cc/blog/knowledge-architecture) |
 | [**tmux Orchestration**](https://github.com/primeline-ai/claude-tmux-orchestration) | Parallel Claude Code sessions with heartbeat monitoring | [Blog](https://primeline.cc/blog/tmux-orchestration) |
-| [**UPF**](https://github.com/primeline-ai/universal-planning-framework) | 3-stage planning with adversarial hardening | [Blog](https://primeline.cc/blog/planning-framework-dsv-reasoning) |
+| [**UPF**](https://github.com/primeline-ai/universal-planning-framework) | Multi-stage planning with adversarial hardening | [Blog](https://primeline.cc/blog/planning-framework-dsv-reasoning) |
 | [**Quantum Lens**](https://github.com/primeline-ai/quantum-lens) | 7 cognitive lenses for multi-perspective analysis | [Blog](https://primeline.cc/blog/quantum-lens-multi-agent-analysis) |
 | [**PrimeLine Skills**](https://github.com/primeline-ai/primeline-skills) | 5 production-grade workflow skills for Claude Code | [Blog](https://primeline.cc/blog/score-based-auto-delegation) |
 | [**Starter System**](https://github.com/primeline-ai/claude-code-starter-system) | Lightweight session memory and handoffs | [Blog](https://primeline.cc/blog/session-management) |
