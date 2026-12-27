@@ -7,23 +7,40 @@
 
 ## Tier 1: Core (No MCPs Required)
 
-Copy the scenario directory into your project:
+Copy the scenario and its commands into your project.
 
 ```bash
 git clone https://github.com/primeline-ai/quantum-lens
+mkdir -p your-project/.claude/scenarios your-project/.claude/commands
 cp -R quantum-lens/.claude/scenarios/quantum-lens your-project/.claude/scenarios/quantum-lens
+cp your-project/.claude/scenarios/quantum-lens/commands/*.md your-project/.claude/commands/
+cp -R quantum-lens/system-context your-project/ # Optional for the Solution Engine.
 ```
 
-Or use a symlink (stays updated with pulls):
+Or run these commands from your project folder to link a clone.
 ```bash
-ln -s /path/to/quantum-lens/.claude/scenarios/quantum-lens your-project/.claude/scenarios/quantum-lens
+mkdir -p vendor .claude/scenarios .claude/commands
+git clone https://github.com/primeline-ai/quantum-lens vendor/quantum-lens
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens .claude/scenarios/quantum-lens
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/lens-calibrate.md .claude/commands/lens-calibrate.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-full.md .claude/commands/quantum-full.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-lens.md .claude/commands/quantum-lens.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-review.md .claude/commands/quantum-review.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-solve.md .claude/commands/quantum-solve.md
+cp -R vendor/quantum-lens/system-context . # Optional for the Solution Engine.
 ```
 
-Or add as a git submodule (version-pinned):
+Or run these commands from the root of your Git project to add a version-pinned submodule.
 ```bash
-cd your-project
+mkdir -p vendor .claude/scenarios .claude/commands
 git submodule add https://github.com/primeline-ai/quantum-lens.git vendor/quantum-lens
-ln -s vendor/quantum-lens/.claude/scenarios/quantum-lens .claude/scenarios/quantum-lens
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens .claude/scenarios/quantum-lens
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/lens-calibrate.md .claude/commands/lens-calibrate.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-full.md .claude/commands/quantum-full.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-lens.md .claude/commands/quantum-lens.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-review.md .claude/commands/quantum-review.md
+ln -s ../../vendor/quantum-lens/.claude/scenarios/quantum-lens/commands/quantum-solve.md .claude/commands/quantum-solve.md
+cp -R vendor/quantum-lens/system-context . # Optional for the Solution Engine.
 ```
 
 That's it. Run `claude` in your project and use `/quantum-lens`, `/quantum-solve`, or `/quantum-full`.
@@ -48,7 +65,7 @@ kairn serve ~/brain
 
 ### Configure MCP
 
-Add to your Claude Code MCP config (`.claude/mcp.json` or equivalent):
+Add the server to `.mcp.json` in your project root.
 
 ```json
 {
@@ -61,14 +78,13 @@ Add to your Claude Code MCP config (`.claude/mcp.json` or equivalent):
 }
 ```
 
-For Claude Desktop or Cursor, see the [Kairn setup guide](https://github.com/kairn-ai/kairn).
+For Claude Desktop or Cursor, see the [Kairn setup guide](https://github.com/primeline-ai/kairn).
 
 ### Key Kairn Tools Used
 
 | Tool | Purpose |
 |------|---------|
 | `kn_learn` | Save high-scoring insights, barrier classifications, solution candidates |
-| `kn_recall` | Retrieve relevant past insights during new analyses |
 | `kn_query` | Search past analyses by tags, domain, or date |
 
 Without Kairn, all persistence falls back to local files in `outputs/analyses/` and `outputs/solutions/`.
@@ -85,7 +101,7 @@ Without these files, the Solution Engine operates in "general analysis mode" - r
 
 ## Model Notes
 
-- **Opus recommended**: The Interference Reader and Solution Synthesizer agents are designed for opus-level reasoning. They work with sonnet but with reduced synthesis quality.
+- **Opus recommended** - The Interference Reader, Reverse Engineer, and Solution Synthesizer use opus. They work with sonnet but with reduced synthesis quality.
 - **Sonnet works**: All other agents (6 perception lenses, intake processor, system comparator, adaptation architect) run on sonnet by default.
 - The orchestrating commands (`/quantum-lens`, `/quantum-solve`, `/quantum-full`) use opus.
 
