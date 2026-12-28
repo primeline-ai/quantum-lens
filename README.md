@@ -1,5 +1,7 @@
 # Quantum Lens
 
+Free Claude Code commands that look at an idea, a text or a repository from up to seven angles. For people who want to know what they missed before they decide. How it works: [primeline.cc/system/quantum-lens](https://primeline.cc/system/quantum-lens)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-3.0.0-green.svg)](.claude/scenarios/quantum-lens/scenario.json)
 [![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-orange.svg)](https://code.claude.com/docs)
