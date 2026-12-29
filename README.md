@@ -11,11 +11,7 @@ Free Claude Code commands that look at an idea, a text or a repository from up t
 
 https://github.com/user-attachments/assets/bd93fb00-85d7-4c2a-9c56-12ca387c8122
 
-**Analysis that sees what you don't.** Quantum Lens has 7 cognitive lenses. Up to 6 worker lenses run in parallel. The Interference Reader then checks where they agree and clash. Where they agree - high confidence. Where they clash - breakthrough candidates. Where conventional tools give you one perspective, Quantum Lens gives you up to seven that can't converge even if they tried.
-
-> "Ran /quantum-lens on our pricing strategy doc. The Void Reader found we never
-> mentioned churn. The Failure Romantic found our 'competitive advantage' is actually
-> a dependency. The Killer Question collapsed 3 weeks of debate into one testable claim."
+Quantum Lens has seven lenses. Each one reads the same material in its own way. Up to six of them work in parallel. The seventh, the Interference Reader, then compares the results and shows where they agree and where they contradict each other. Both are starting points for your own check, not proof.
 
 ## Quick Install
 
